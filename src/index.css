@@ -1,0 +1,599 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* ==========================================================================
+   RAWDaddy — OuiDaddy family look (shared with StripDaddy)
+
+   Same construction as StripDaddy: a quiet ground, surfaces with 1px lines,
+   rounded 12–20px corners, Archivo set tight, one accent, and the family
+   wordmark (first word in ink, "Daddy" on a tag tipped up 2.5°).
+
+   Two deliberate differences, because this is a colour tool:
+   - the ground is graphite, near-neutral, not StripDaddy's warm brown-black,
+     so the interface never tints a preview;
+   - the accent is the RAWDaddy chartreuse, kept to controls and never placed
+     next to a picture being judged.
+   ========================================================================== */
+
+:root {
+  /* light */
+  --bg: #f3f2ee;
+  --surface: #ffffff;
+  --surface-2: #efeeea;
+  --line: #e1dfd9;
+  --line-strong: #c8c5bd;
+  --text: #151719;
+  --text-2: #4c5054;
+  --text-3: #63676c;
+
+  --accent: #d9f044; /* fills: buttons, tags */
+  --accent-hover: #cde635;
+  --accent-ink: #151719; /* text on an accent fill */
+  --accent-edge: #a9c11c; /* light ground: chartreuse needs an edge to read */
+  --accent-tint: #f1f7d2;
+  --link: #4f5c00; /* chartreuse as text, dark enough to read on white */
+
+  --ok: #1f6b4f;
+  --ok-bg: #e6f2ec;
+  --warn: #8a5d0a;
+  --warn-bg: #fbf1dc;
+  --err: #c0301a;
+  --err-bg: #fbeae6;
+
+  --ring: 0 0 0 3px rgba(122, 143, 0, 0.28);
+  --shadow-sm: 0 1px 2px rgba(21, 23, 25, 0.05);
+  --shadow-md: 0 6px 20px -8px rgba(21, 23, 25, 0.16);
+  --shadow-lg: 0 24px 60px -24px rgba(21, 23, 25, 0.35);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+
+  --logo-bg: #d9f044;
+  --logo-ink: #151719;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151719;
+    --surface: #1c1e21;
+    --surface-2: #232629;
+    --line: #2d3034;
+    --line-strong: #42464b;
+    --text: #f2f0e9;
+    --text-2: #aeb1b5;
+    --text-3: #92969a;
+    --accent-hover: #e5f86c;
+    --accent-edge: transparent;
+    --accent-tint: #232914;
+    --link: #d9f044;
+    --ok: #5dbe95;
+    --ok-bg: #12261e;
+    --warn: #dfaa3e;
+    --warn-bg: #2b2211;
+    --err: #f07052;
+    --err-bg: #2c1611;
+    --ring: 0 0 0 3px rgba(217, 240, 68, 0.28);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px -6px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151719;
+  --surface: #1c1e21;
+  --surface-2: #232629;
+  --line: #2d3034;
+  --line-strong: #42464b;
+  --text: #f2f0e9;
+  --text-2: #aeb1b5;
+  --text-3: #92969a;
+  --accent-hover: #e5f86c;
+  --accent-edge: transparent;
+  --accent-tint: #232914;
+  --link: #d9f044;
+  --ok: #5dbe95;
+  --ok-bg: #12261e;
+  --warn: #dfaa3e;
+  --warn-bg: #2b2211;
+  --err: #f07052;
+  --err-bg: #2c1611;
+  --ring: 0 0 0 3px rgba(217, 240, 68, 0.28);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px -6px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 18px 44px -22px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Tailwind names used across the pages, mapped onto the family tokens */
+@theme inline {
+  --color-surround: var(--bg);
+  --color-panel: var(--surface);
+  --color-well: var(--surface-2);
+  --color-rule: var(--line);
+  --color-rule-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-action: var(--accent);
+  --color-action-ink: var(--accent-ink);
+  --color-tint: var(--accent-tint);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-err: var(--err);
+  --color-err-bg: var(--err-bg);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@font-face {
+  font-family: "RD Brand";
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+  src: url("./fonts/brand.woff2") format("woff2");
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  line-height: 1.55;
+}
+
+/* headings: Archivo bold, set tight — the family's display style */
+.display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.wide {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Traditional Chinese: Archivo has no CJK, so name the Taiwan system fonts and loosen the tight
+   Latin tracking and leading, which crowd Chinese characters */
+:lang(zh-Hant) {
+  --font-sans: "Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+}
+:lang(zh-Hant) body {
+  line-height: 1.7;
+}
+:lang(zh-Hant) .display,
+:lang(zh-Hant) .wide,
+:lang(zh-Hant) h1 {
+  letter-spacing: 0;
+}
+:lang(zh-Hant) .display {
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* --- wordmark ------------------------------------------------------------ */
+
+.logo-mark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font: 800 1.375rem/1 "RD Brand", "Archivo Variable", ui-sans-serif, sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--text);
+}
+.logo-tag {
+  display: inline-block;
+  margin-left: 0.12em;
+  padding: 0.06em 0.16em 0.1em;
+  border-radius: 0.14em;
+  background: var(--logo-bg);
+  color: var(--logo-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-edge);
+  rotate: -2.5deg;
+  transform-origin: 0 100%;
+  transition: rotate 0.2s ease;
+}
+.logo-mark.small {
+  font-size: 1.1rem;
+}
+.logo-mark.oui .logo-tag {
+  --logo-bg: #c8371f;
+  --logo-ink: #fff6ea;
+  box-shadow: none;
+}
+a:hover > .logo-mark .logo-tag,
+a:hover .logo-mark .logo-tag {
+  rotate: -5deg;
+}
+
+/* --- buttons, pills, chips ----------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-edge);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.97rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+.btn.ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.btn.sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.pill:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.chips {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips li {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+.chips li.good {
+  background: var(--ok-bg);
+  border-color: transparent;
+  color: var(--ok);
+}
+
+.icon {
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.icon-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* chartreuse fills need an edge on the light ground; on dark the edge is transparent */
+.bg-action {
+  box-shadow: inset 0 0 0 1px var(--accent-edge);
+}
+
+/* --- top bar --------------------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .topbar {
+    background: var(--bg);
+  }
+}
+.topnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.topnav-link:hover {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.topnav-link[aria-current="page"] {
+  color: var(--link);
+}
+
+/* --- cards ------------------------------------------------------------------ */
+
+.tool-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.tool-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.tool-card:hover .icon-tile {
+  background: var(--accent-tint);
+  color: var(--link);
+  border-color: transparent;
+}
+.tool-card-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.tool-card-blurb {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: 0.89rem;
+  line-height: 1.4;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* the dashed drop card */
+.plate {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.plate:hover,
+.plate.over {
+  border-color: var(--link);
+  background: var(--accent-tint);
+}
+.plate-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--link);
+}
+
+/* --- tool page header ------------------------------------------------------- */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  color: var(--text-3);
+}
+.crumbs a {
+  color: var(--text-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--link);
+}
+.ws-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* --- footer ----------------------------------------------------------------- */
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.foot-links a,
+.foot-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  color: var(--text-2);
+  font-size: 0.93rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.foot-links a:hover,
+.foot-links button:hover {
+  color: var(--link);
+}
+
+/* a soft sweep over a thumbnail while it's being read */
+.shimmer {
+  background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--surface) 70%, transparent) 50%, transparent 80%);
+  background-size: 220% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+/* phones: the pinned photo eases between its full and compact size (a registered property, so the
+   box and the picture inside it move together, on a spring-like curve) */
+@property --ph {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 52vh;
+}
+.photo-dock {
+  transition: --ph 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- editor sliders ---------- */
+.rd-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.rd-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line-strong);
+}
+.rd-range::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line-strong);
+}
+.rd-range.tracked::-webkit-slider-runnable-track {
+  background: var(--track);
+}
+.rd-range.tracked::-moz-range-track {
+  background: var(--track);
+}
+.rd-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.12s;
+}
+.rd-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text);
+}
+.rd-range:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+.rd-range:focus-visible {
+  outline: none;
+}
+.rd-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-edge, var(--link));
+}
+@media (pointer: coarse) {
+  .rd-range {
+    height: 30px;
+  }
+  .rd-range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+  }
+}
+/* a checkerboard behind transparent or loading previews */
+.canvas-ground {
+  background: color-mix(in oklab, var(--text) 6%, var(--bg));
+}

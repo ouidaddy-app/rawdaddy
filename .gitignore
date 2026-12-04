@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+dist-ssr
+public/ocr/
+public/raw/
+
+# Daddy Recipes data: © RemingtonX16, all rights reserved, not part of the GPL source.
+src/edit/daddy/recipes.json
+*.tsbuildinfo
